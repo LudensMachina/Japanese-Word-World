@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>词汇世界生成器</title>
+</head>
+<body>
+
+<h2>日语词汇世界</h2>
+
+<input id="word" placeholder="输入一个词，比如：地下鉄">
+<button onclick="generate()">生成</button>
+
+<pre id="output"></pre>
+
+<script>
+async function generate() {
+  const word = document.getElementById("word").value;
+
+  const res = await fetch("/api/generate", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ word })
+  });
+
+  const data = await res.json();
+  document.getElementById("output").innerText =
+    data.result;
+}
+</script>
+
+</body>
+</html>
